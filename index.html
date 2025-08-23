@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abbas Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <nav>
+      <h1>Abbas Portfolio</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#organizations">Organizations</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- About Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-container">
+        <img src="me.jpg" alt="Abbas Picture" class="profile-pic">
+        <p>Passionate CS student eager to explore AI, automation, and real-world tech projects 🚀</p>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2>Education</h2>
+      <ul>
+        <li><strong>BSCS</strong> — Virtual University (03/2025 – Present)</li>
+        <li><strong>ICS</strong> — Punjab Group of Colleges (08/2022 – 05/2024)</li>
+      </ul>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>AI Tools (Ollama, Stable Diffusion, Sinkin, OpenRouter)</li>
+        <li>Replit (Bot Hosting & Scripting)</li>
+        <li>Telegram Bot Development</li>
+        <li>Vercel (Bot UI Hosting)</li>
+        <li>Python (Beginner Scripting)</li>
+      </ul>
+    </section>
+
+    <!-- Organizations Section -->
+    <section id="organizations">
+      <h2>Organizations</h2>
+      <ul>
+        <li>Telegram Dev Community (2025–Present)</li>
+        <li>Virtual University Tech Learners Group (2025–Present)</li>
+      </ul>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests">
+      <h2>Interests</h2>
+      <ul>
+        <li>Artificial Intelligence</li>
+        <li>Automation Tools & Bots</li>
+        <li>Self-learning & Tech Exploration</li>
+        <li>Cricket</li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contact-form">
+        <input type="text" name="from_name" placeholder="Your Name" required>
+        <input type="email" name="from_email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p>Use this form to get in touch with me directly ✉️</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Abbas Portfolio</p>
+  </footer>
+
+  <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("XN7M7pyN5f_5OcfmE"); // replace with your EmailJS user ID
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+      emailjs.sendForm("service_yxoqrtl", "template_f7w9dxo", this)
+        .then(() => {
+          alert("Message sent successfully!");
+        }, (error) => {
+          alert("Failed to send message: " + JSON.stringify(error));
+        });
+    });
+  </script>
+</body>
+</html>
